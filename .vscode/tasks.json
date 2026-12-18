@@ -1,28 +1,33 @@
 {
+    "version": "2.0.0",
     "tasks": [
         {
             "type": "cppbuild",
-            "label": "C/C++: gcc.exe сборка активного файла",
-            "command": "C:/msys64/mingw64/bin/gcc.exe",
+            "label": "C/C++: g++.exe build active file",
+            "command": "C:\\msys64\\mingw32\\bin\\g++.exe",
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "-I${fileDirname}/glut-3.7.6-bin",
+                "-L${fileDirname}/glut-3.7.6-bin",
+                "-lglut32",
+                "-lopengl32",
+                "-lglu32"
             ],
             "options": {
-                "cwd": "C:/msys64/mingw64/bin"
+                "cwd": "${fileDirname}",
+                "env": {
+                    "PATH": "C:\\msys64\\mingw32\\bin;${env:PATH}"
+                }
             },
-            "problemMatcher": [
-                "$gcc"
-            ],
+            "problemMatcher": ["$gcc"],
             "group": {
                 "kind": "build",
                 "isDefault": true
-            },
-            "detail": "Задача создана отладчиком."
+            }
         }
-    ],
-    "version": "2.0.0"
+    ]
 }
